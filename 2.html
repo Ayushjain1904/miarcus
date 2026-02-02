@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiArcus - Baby Products</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f5f5;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Top Yellow Banner */
+        .promo-banner {
+            background: linear-gradient(90deg, #FCD34D 0%, #FBBF24 100%);
+            color: #92400E;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 12px 24px;
+            text-align: center;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            padding: 16px 24px;
+            position: sticky;
+            top: 48px;
+            z-index: 99;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-logo-section {
+            display: flex;
+            align-items: center;
+            gap: 48px;
+        }
+
+        .logo-link {
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-link:hover {
+            transform: scale(1.05);
+        }
+
+        .logo {
+            height: 48px;
+            width: auto;
+            display: block;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .nav-menu {
+            display: none;
+            gap: 32px;
+        }
+
+        .nav-link {
+            color: #374151;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #EC4899;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .cart-icon {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #F3F4F6;
+            padding: 8px 12px;
+            border-radius: 9999px;
+            font-weight: 600;
+            color: #374151;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cart-icon:hover {
+            background: #EC4899;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .cart-svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .cart-count {
+            background: #EC4899;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* Hero Section - PNG IMAGE ONLY */
+        .hero {
+            min-height: 90vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Categories Section - 4 COLUMN LAYOUT */
+        .categories {
+            padding: 96px 24px;
+            background: white;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 900;
+            color: #111827;
+            text-align: center;
+            margin-bottom: 80px;
+            letter-spacing: -0.02em;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        .category-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+
+        .category-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .category-card:hover .category-image {
+            transform: scale(1.05);
+        }
+
+        .category-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.85));
+            color: white;
+            padding: 32px 24px 24px;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+
+        .category-card:hover .category-overlay {
+            transform: translateY(0);
+        }
+
+        .category-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease 0.1s;
+        }
+
+        .category-card:hover .category-title {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .category-btn {
+            background: linear-gradient(90deg, #EC4899 0%, #A855F7 100%);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease 0.2s;
+        }
+
+        .category-card:hover .category-btn {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 1200px) {
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-logo-section {
+                gap: 24px;
+                flex: 1;
+                justify-content: space-between;
+            }
+            
+            .nav-menu {
+                display: none !important;
+            }
+            
+            .nav-right {
+                gap: 16px;
+            }
+            
+            .category-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            
+            .categories {
+                padding: 64px 16px;
+            }
+            
+            .category-image {
+                height: 250px;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .nav-menu {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Yellow Banner -->
+    <div class="promo-banner">
+        <span>Up to 20% OFF | All New Arrivals | </span>
+        <strong>Free Delivery on Orders ₹999+</strong> | Returns & Exchanges
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo-section">
+                <a href="#" class="logo-link">
+                    <img src="mi-arcus-logo.png" alt="MiArcus Logo" class="logo">
+                </a>
+                <div class="nav-menu">
+                    <a href="#" class="nav-link">Shop</a>
+                    <a href="#" class="nav-link">New Arrivals</a>
+                    <a href="#" class="nav-link">Clothing</a>
+                    <a href="#" class="nav-link">Shop by Offers</a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <a href="#" class="nav-link">Store Locator</a>
+                <a href="#" class="nav-link">Customer Care</a>
+                <div class="cart-icon">
+                    <svg class="cart-svg" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005.02 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/>
+                    </svg>
+                    <span class="cart-count">2</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section - PNG IMAGE ONLY -->
+    <section class="hero">
+        <img src="baby-suits-jackets.png" alt="" class="hero-image">
+    </section>
+
+    <!-- Shop by Category - 4 NEW PNG CATEGORIES -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Shop by Category</h2>
+            <div class="category-grid">
+                <!-- Clothing Essentials -->
+                <div class="category-card" data-category="clothing">
+                    <img src="clothing-essentials.png" alt="Clothing Essentials" class="category-image">
+                    <div class="category-overlay">
+                        <h3 class="category-title">Clothing Essentials</h3>
+                        <button class="category-btn">Shop Now</button>
+                    </div>
+                </div>
+
+                <!-- Bedding & Nursery -->
+                <div class="category-card" data-category="bedding">
+                    <img src="bedding-nursery.png" alt="Bedding & Nursery" class="category-image">
+                    <div class="category-overlay">
+                        <h3 class="category-title">Bedding & Nursery</h3>
+                        <button class="category-btn">Shop Now</button>
+                    </div>
+                </div>
+
+                <!-- Preschool -->
+                <div class="category-card" data-category="preschool">
+                    <img src="preschool.png" alt="Preschool" class="category-image">
+                    <div class="category-overlay">
+                        <h3 class="category-title">Preschool</h3>
+                        <button class="category-btn">Shop Now</button>
+                    </div>
+                </div>
+
+                <!-- Feeding -->
+                <div class="category-card" data-category="feeding">
+                    <img src="feeding.png" alt="Feeding" class="category-image">
+                    <div class="category-overlay">
+                        <h3 class="category-title">Feeding</h3>
+                        <button class="category-btn">Shop Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const cartCount = document.querySelector('.cart-count');
+            const categoryCards = document.querySelectorAll('.category-card');
+            let count = 2;
+            
+            // Cart animation
+            setInterval(() => {
+                count = (count % 5) + 1;
+                cartCount.style.transform = 'scale(1.2)';
+                cartCount.textContent = count;
+                setTimeout(() => cartCount.style.transform = 'scale(1)', 150);
+            }, 3000);
+
+            // Category interactions
+            categoryCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const category = card.dataset.category.toUpperCase();
+                    alert(`Welcome to ${category}! 👶✨`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
